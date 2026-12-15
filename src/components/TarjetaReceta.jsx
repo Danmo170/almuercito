@@ -1,4 +1,4 @@
-function TarjetaReceta({ receta, alVotar }) {
+function TarjetaReceta({ receta, alVotar, elegida }) {
 
     return (
 
@@ -11,7 +11,9 @@ function TarjetaReceta({ receta, alVotar }) {
                 <ul>
 
                     {receta.extras.map(extra => (
+
                         <li key={extra}>{extra}</li>
+
                     ))}
 
                 </ul>
@@ -19,7 +21,7 @@ function TarjetaReceta({ receta, alVotar }) {
             ) : null}
 
             <button onClick={() => alVotar(receta.id)}>
-                Votar
+                {elegida ? "✓ Elegida" : "Votar"}
             </button>
 
         </article>
