@@ -1,13 +1,15 @@
 import { useState } from "react";
 import TarjetaReceta from "./components/TarjetaReceta";
 import { recetas } from "./data/datos";
+import { sortear } from "./utils/sorteo";
 
 function App() {
 
   const recetasC1 = recetas.filter(receta => receta.cocineroId === "c1");
-  const opciones = recetasC1.slice(0, 3);
 
-  const [votoId, setVotoId] = useState(null);
+  const [opciones] = useState(() => sortear(recetasC1, 3));
+
+  const [voto, setVoto] = useState(null);
 
   return (
 
@@ -21,8 +23,9 @@ function App() {
 
             key = {receta.id}
             receta = {receta} 
-            alVotar = {setVotoId}
-            elegida = {votoId === receta.id}
+            alVotar = {(opcion) => setVoto({ recetaId: receta.id, opcion })}
+            elegida = {voto?.recetaId === receta.id}
+            opcionElegida = {voto?.opcion}
 
           />
 

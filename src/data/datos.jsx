@@ -11,10 +11,9 @@ export const cocineros = [
 
 ]
 
-export const recetas = [
+const recetasBase = [
 
   {
-    id: 1,
     nombre: "Tallarines rojos",
     cocineroId: "c1",
     principal: "tallarín",
@@ -30,7 +29,6 @@ export const recetas = [
     ultimaVez: null,
   },
   {
-    id: 2,
     nombre: "Pollo saltado",
     cocineroId: "c1",
     principal: null,
@@ -47,7 +45,6 @@ export const recetas = [
     ultimaVez: null,
   },
   {
-    id: 3,
     nombre: "Estofado de pollo",
     cocineroId: "c1",
     principal: null,
@@ -66,7 +63,48 @@ export const recetas = [
     ultimaVez: null,
   },
   {
-    id: 4,
+    nombre: "Arroz chaufa",
+    cocineroId: "c1",
+    principal: null,
+    ingredientes: [
+        { nombre: "arroz" },
+        { nombre: "pollo", corte: "cubos" },
+        { nombre: "sillao" },
+        { nombre: "hotdog" },
+        { nombre: "chorizo" },
+        { nombre: "cabanossi" },
+        { nombre: "huevo", coccion: "sancochado" },
+        { nombre: "plátano de freír" }
+    ],
+    extras: [],
+    picante: "opcional",
+    foto: "",
+    ultimaVez: null,
+  },
+  {
+    nombre: "Arroz a la jardinera",
+    cocineroId: "c1",
+    principal: null,
+    ingredientes: [
+        { nombre: "arroz" },
+        { nombre: "proteína", 
+          opciones: [
+            { nombre: "pollo", corte: "presa" },
+            { nombre: "atún" }
+          ]
+         },
+        { nombre: "papa", tipo: "blanca", coccion: "sancochada" },
+        { nombre: "cebolla" },
+        { nombre: "" },
+        { nombre: "zanahoria" },
+        { nombre: "arveja" }
+    ],
+    extras: [],
+    picante: "opcional",
+    foto: "",
+    ultimaVez: null,
+  },
+  {
     nombre: "Tallarines verdes",
     cocineroId: "c2",
     principal: "tallarín",
@@ -82,7 +120,6 @@ export const recetas = [
     ultimaVez: null,
   },
   {
-    id: 5,
     nombre: "Arroz tapado",
     cocineroId: "c2",
     principal: null,
@@ -100,7 +137,6 @@ export const recetas = [
     ultimaVez: null,
   },
   {
-    id: 6,
     nombre: "Ají de gallina",
     cocineroId: "c2",
     principal: null,
@@ -122,3 +158,10 @@ export const recetas = [
   }
 
 ];
+
+export const recetas = recetasBase.map((receta, indice) => ({
+
+  id: indice + 1,
+  ...receta
+
+}));
