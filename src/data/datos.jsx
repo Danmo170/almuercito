@@ -26,7 +26,7 @@ const recetasBase = [
     extras: ["papa a la huancaína"],
     picante: "opcional",
     foto: "",
-    ultimaVez: null,
+    ultimaVez: "2026-12-14",
   },
   {
     nombre: "Pollo saltado",
