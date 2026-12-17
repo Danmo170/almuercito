@@ -1,8 +1,9 @@
 import { useState } from "react";
 import TarjetaReceta from "./components/TarjetaReceta";
 import { recetas } from "./data/datos";
-import { sortear } from "./utils/sorteo";
+import { armarOpciones, sortear } from "./utils/sorteo";
 import { recetasDisponibles } from "./utils/reglas";
+import { MODOS } from "./utils/constantes";
 
 function App() {
 
@@ -11,7 +12,9 @@ function App() {
 
   const deHoy = disponibles.filter((r) => r.cocineroId === "c1");
 
-  const [opciones] = useState(() => sortear(deHoy, 3));
+  const modo = MODOS.INCLUIDA;
+
+  const [opciones] = useState(() => armarOpciones(modo, deHoy, deHoy[0]));
 
   const [voto, setVoto] = useState(null);
 

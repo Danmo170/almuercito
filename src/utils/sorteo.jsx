@@ -1,3 +1,5 @@
+import { MODOS } from "./constantes";
+
 export function sortear(lista, cantidad) {
 
     const copia = [...lista]
@@ -12,5 +14,27 @@ export function sortear(lista, cantidad) {
     };
 
     return elegidas;
+
+}
+
+export function armarOpciones(modo, deHoy, recetaElegida) {
+
+    if (modo === MODOS.FORZADA) {
+
+        return [recetaElegida];
+
+    }
+
+    if (modo === MODOS.INCLUIDA) {
+
+        const resto = deHoy.filter((r) => r.id !== recetaElegida.id);
+
+        const sorteo = sortear(resto, 2);
+
+        return [recetaElegida, ...sorteo];
+
+    }
+
+    return sortear(deHoy, 3);
 
 }
