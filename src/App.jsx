@@ -8,21 +8,49 @@ import { MODOS } from "./utils/constantes";
 function App() {
 
   const hoy = new Date();
+
   const disponibles = recetasDisponibles(recetas, hoy);
   const deHoy = disponibles.filter((r) => r.cocineroId === "c1");
 
   const [voto, setVoto] = useState(null);
   const [modo, setModo] = useState(MODOS.SORTEO);
   const [opciones, setOpciones] = useState([]);
-  const [recetaId, setRecetaId] = useState("");
+
+  const [elegidas, setElegidas] = useState([]);
+  const limite = modo === MODOS.FORZADA ? 1 : 3;
+
+  function agregar(id) {
+
+    const receta = deHoy.find((r) => r.id === id);
+
+    if (!receta) return;
+
+    if (modo === MODOS.FORZADA) {
+
+      setElegidas([receta]);
+
+      return;
+
+    }
+
+    if (elegidas.some((r) => r.id === receta.id) || elegidas.length >= limite) return;
+
+    setElegidas([...elegidas, receta]);
+
+  }
+
+  function quitar(id) {
+
+    setElegidas(elegidas.filter((r) => r.id !== id));
+
+  }
 
   function confirmar() {
 
-    if (modo !== MODOS.SORTEO && recetaId === "") return;
+    if (modo !== MODOS.SORTEO && elegidas.length <= 0) return;
 
-    const receta = deHoy.find((r) => r.id === Number(recetaId));
-
-    setOpciones(armarOpciones(modo, deHoy, receta))
+    setOpciones(armarOpciones(modo, deHoy, elegidas));
+    setElegidas([])
 
   }
 
@@ -44,9 +72,14 @@ function App() {
 
       <section>
 
-        <select value={modo} onChange={(e) => setModo(e.target.value)}>
+        <select value={modo} onChange={(e) => {
 
-          {modo !== MODOS.SORTEO && <select/>}
+          setModo(e.target.value);
+          setElegidas([]);
+          setOpciones([]);
+          setVoto(null);
+
+        }}>
 
           <option value={MODOS.SORTEO}>No sé que cocinar</option>
           <option value={MODOS.FORZADA}>Forzar opción</option>
@@ -56,20 +89,37 @@ function App() {
 
         {modo !== MODOS.SORTEO && (
 
-          <select value={recetaId} onChange={(e) => setRecetaId(e.target.value)}>
+          <>
 
-            <option value="">Elige una receta</option>
-            {deHoy.map((r) => (
+            <select value="" onChange={(e) => agregar(Number(e.target.value))}>
 
-              <option key={r.id} value={r.id}>{r.nombre}</option>
+              <option value="">Sugerir receta...</option>
+
+              {deHoy
+               .filter((r) => !elegidas.some((e) => e.id === r.id))
+               .map((r) => (
+
+                <option key={r.id} value={r.id}>{r.nombre}</option>
+
+              ))}
+
+            </select>
+
+            {elegidas.map((r) => (
+
+              <p key={r.id}>
+
+                {r.nombre} <button onClick={() => quitar(r.id)}>Quitar</button>
+
+              </p>
 
             ))}
 
-          </select>
+          </>
 
         )}
 
-        <button onClick={confirmar}>Confirmar</button>
+        <button onClick={() => confirmar()}>Confirmar</button>
 
       </section>
 
@@ -80,7 +130,7 @@ function App() {
           <TarjetaReceta
 
             key = {receta.id}
-            receta = {receta} 
+            receta = {receta}
             alVotar = {(opcion) => setVoto({ recetaId: receta.id, opcion })}
             elegida = {voto?.recetaId === receta.id}
             opcionElegida = {voto?.opcion}

@@ -17,21 +17,21 @@ export function sortear(lista, cantidad) {
 
 }
 
-export function armarOpciones(modo, deHoy, recetaElegida) {
+export function armarOpciones(modo, deHoy, elegidas) {
 
     if (modo === MODOS.FORZADA) {
 
-        return [recetaElegida];
+        return elegidas;
 
     }
 
     if (modo === MODOS.INCLUIDA) {
 
-        const resto = deHoy.filter((r) => r.id !== recetaElegida.id);
+        const resto = deHoy.filter((r) => !elegidas.some((e) => e.id === r.id));
 
-        const sorteo = sortear(resto, 2);
+        const restantes = 3 - elegidas.length;
 
-        return [recetaElegida, ...sorteo];
+        return [...elegidas, ...sortear(resto, restantes)];
 
     }
 
