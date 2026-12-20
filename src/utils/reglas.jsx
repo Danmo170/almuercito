@@ -27,3 +27,16 @@ export function recetasDisponibles(recetas, hoy) {
     );
 
 }
+
+export function recetasMasVotadas(votos, opciones) {
+
+    const conteos = opciones.map((receta) => ({
+        receta, 
+        cantidad: votos.filter((v) => v.recetaId === receta.id).length
+    }));
+
+    const maxVotos = Math.max(...conteos.map((c) => c.cantidad));
+
+    return conteos.filter((c) => c.cantidad === maxVotos).map((c) => c.receta);
+
+}
