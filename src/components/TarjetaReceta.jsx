@@ -1,6 +1,6 @@
 import { useState } from "react";
 
-function TarjetaReceta({ receta, alVotar, elegida, opcionElegida }) {
+function TarjetaReceta({ receta, sePuedeVotar, bloqueado, alVotar, elegida, opcionElegida }) {
 
     const [eligiendo, setEligiendo] = useState(false);
     const variable = receta.ingredientes.find((ing) => ing.opciones);
@@ -46,7 +46,8 @@ function TarjetaReceta({ receta, alVotar, elegida, opcionElegida }) {
 
             ) : null}
 
-                {eligiendo ? (
+                {sePuedeVotar && (
+                    eligiendo ? (
 
                     <div>
 
@@ -68,13 +69,13 @@ function TarjetaReceta({ receta, alVotar, elegida, opcionElegida }) {
 
                 ) : (
 
-                    <button onClick = {alTocarVotar}>
+                    <button onClick = {alTocarVotar} disabled = {bloqueado}>
 
                         {elegida ? `✓ Elegida${opcionElegida ? ` (${opcionElegida})` : ""}` : "Votar"}
 
                     </button>
 
-                )}
+                ))}
 
         </article>
 

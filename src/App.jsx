@@ -7,12 +7,13 @@ import { MODOS } from "./utils/constantes";
 
 function App() {
 
-  const hoy = new Date();
+  const hoy = new Date("2026-12-21T12:00:00");
 
   const disponibles = recetasDisponibles(recetas, hoy);
   const deHoy = disponibles.filter((r) => r.cocineroId === "c1");
 
   const [voto, setVoto] = useState(null);
+  const [votoConfirmado, setVotoConfirmado] = useState(false);
   const [modo, setModo] = useState(MODOS.SORTEO);
   const [opciones, setOpciones] = useState([]);
 
@@ -50,7 +51,9 @@ function App() {
     if (modo !== MODOS.SORTEO && elegidas.length <= 0) return;
 
     setOpciones(armarOpciones(modo, deHoy, elegidas));
-    setElegidas([])
+    setElegidas([]);
+    setVoto(null);
+    setVotoConfirmado(false);
 
   }
 
@@ -78,6 +81,7 @@ function App() {
           setElegidas([]);
           setOpciones([]);
           setVoto(null);
+          setVotoConfirmado(false);
 
         }}>
 
@@ -131,6 +135,8 @@ function App() {
 
             key = {receta.id}
             receta = {receta}
+            sePuedeVotar = {modo !== MODOS.FORZADA}
+            bloqueado = {votoConfirmado}
             alVotar = {(opcion) => setVoto({ recetaId: receta.id, opcion })}
             elegida = {voto?.recetaId === receta.id}
             opcionElegida = {voto?.opcion}
@@ -138,6 +144,22 @@ function App() {
           />
 
         ))}
+
+        {voto && modo !== MODOS.FORZADA && (
+
+          <>
+
+            <p>{votoConfirmado ? "✓ Voto confirmado": "✗ Voto sin confirmar"}</p>
+
+            <button onClick={() => setVotoConfirmado(true)} disabled={votoConfirmado}>
+
+              Confirmar voto
+
+            </button>
+
+          </>
+
+        )}
 
       </section>
         
