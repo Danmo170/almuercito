@@ -1,8 +1,7 @@
-import TarjetaReceta from "./components/TarjetaReceta";
 import SelectorModo from "./components/SelectorModo";
+import ListaOpciones from "./components/ListaOpciones";
 import { recetas } from "./data/datos";
 import { recetasDisponibles } from "./utils/reglas";
-import { MODOS } from "./utils/constantes";
 
 import { useVoto } from "./hooks/useVoto";
 import { useMenu } from "./hooks/useMenu";
@@ -36,17 +35,17 @@ function App() {
       <SelectorModo
 
         modo = {modo}
-        recetas= {deHoy}
-        elegidas= {elegidas}
-        alCambiarModo= {(nuevo) => {
+        recetas = {deHoy}
+        elegidas = {elegidas}
+        alCambiarModo = {(nuevo) => {
 
           cambiarModo(nuevo);
           reiniciarVoto();
 
         }}
-        alAgregar= {agregar}
-        alQuitar={quitar}
-        alConfirmar= {() => {
+        alAgregar = {agregar}
+        alQuitar ={quitar}
+        alConfirmar = {() => {
           
           if (confirmar()) reiniciarVoto()
 
@@ -54,41 +53,16 @@ function App() {
 
       />
 
-      <section>
-
-        {opciones.map((receta) => (
-
-          <TarjetaReceta
-
-            key = {receta.id}
-            receta = {receta}
-            sePuedeVotar = {modo !== MODOS.FORZADA}
-            bloqueado = {votoConfirmado}
-            alVotar = {(opcion) => votar(receta.id, opcion)}
-            elegida = {voto?.recetaId === receta.id}
-            opcionElegida = {voto?.opcion}
-
-          />
-
-        ))}
-
-        {voto && modo !== MODOS.FORZADA && (
-
-          <>
-
-            <p>{votoConfirmado ? "✓ Voto confirmado": "✗ Voto sin confirmar"}</p>
-
-            <button onClick={() => confirmarVoto()} disabled={votoConfirmado}>
-
-              Confirmar voto
-
-            </button>
-
-          </>
-
-        )}
-
-      </section>
+      <ListaOpciones
+      
+        opciones = {opciones}
+        modo = {modo}
+        voto = {voto}
+        votoConfirmado = {votoConfirmado}
+        alVotar = {votar}
+        alConfirmarVoto = {confirmarVoto}
+      
+      />
         
     </main>
 

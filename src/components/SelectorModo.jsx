@@ -9,7 +9,9 @@ function SelectorModo({
   alQuitar,
   alConfirmar,
 }) {
+
   return (
+
     <section>
 
       <select
@@ -31,7 +33,7 @@ function SelectorModo({
 
           <select value="" onChange={(e) => alAgregar(Number(e.target.value))}>
 
-            <option value="">Sugerir receta...</option>
+            <option value="">{modo === MODOS.FORZADA ? "Receta..." : "Sugerir receta..."}</option>
 
             {recetas
               .filter((r) => !elegidas.some((e) => e.id === r.id))
@@ -48,7 +50,9 @@ function SelectorModo({
           {elegidas.map((r) => (
 
             <p key={r.id}>
+
               {r.nombre} <button onClick={() => alQuitar(r.id)}>Quitar</button>
+              
             </p>
 
           ))}
@@ -57,11 +61,10 @@ function SelectorModo({
 
       )}
 
-      <button
-        onClick={() => alConfirmar()}
+      <button onClick={() => alConfirmar()}>
 
-      >
         Confirmar
+
       </button>
 
     </section>
