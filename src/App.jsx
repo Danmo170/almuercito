@@ -1,4 +1,5 @@
 import TarjetaReceta from "./components/TarjetaReceta";
+import SelectorModo from "./components/SelectorModo";
 import { recetas } from "./data/datos";
 import { recetasDisponibles } from "./utils/reglas";
 import { MODOS } from "./utils/constantes";
@@ -32,60 +33,26 @@ function App() {
 
     <main>
 
-      <section>
+      <SelectorModo
 
-        <select value={modo} onChange={(e) => {
+        modo = {modo}
+        recetas= {deHoy}
+        elegidas= {elegidas}
+        alCambiarModo= {(nuevo) => {
 
-          cambiarModo(e.target.value);
+          cambiarModo(nuevo);
           reiniciarVoto();
 
-        }}>
+        }}
+        alAgregar= {agregar}
+        alQuitar={quitar}
+        alConfirmar= {() => {
+          
+          if (confirmar()) reiniciarVoto()
 
-          <option value={MODOS.SORTEO}>No sé que cocinar</option>
-          <option value={MODOS.FORZADA}>Forzar opción</option>
-          <option value={MODOS.INCLUIDA}>Sugerir receta</option>
+        }}
 
-        </select>
-
-        {modo !== MODOS.SORTEO && (
-
-          <>
-
-            <select value="" onChange={(e) => agregar(Number(e.target.value))}>
-
-              <option value="">Sugerir receta...</option>
-
-              {deHoy
-               .filter((r) => !elegidas.some((e) => e.id === r.id))
-               .map((r) => (
-
-                <option key={r.id} value={r.id}>{r.nombre}</option>
-
-              ))}
-
-            </select>
-
-            {elegidas.map((r) => (
-
-              <p key={r.id}>
-
-                {r.nombre} <button onClick={() => quitar(r.id)}>Quitar</button>
-
-              </p>
-
-            ))}
-
-          </>
-
-        )}
-
-        <button onClick={() => {
-
-          if (confirmar()) reiniciarVoto();
-
-        }}>Confirmar</button>
-
-      </section>
+      />
 
       <section>
 
