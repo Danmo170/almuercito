@@ -5,6 +5,8 @@ import { armarOpciones } from "./utils/sorteo";
 import { recetasDisponibles } from "./utils/reglas";
 import { MODOS } from "./utils/constantes";
 
+import { useVoto } from "./hooks/useVoto";
+
 function App() {
 
   const hoy = new Date("2026-12-21T12:00:00");
@@ -12,13 +14,14 @@ function App() {
   const disponibles = recetasDisponibles(recetas, hoy);
   const deHoy = disponibles.filter((r) => r.cocineroId === "c1");
 
-  const [voto, setVoto] = useState(null);
-  const [votoConfirmado, setVotoConfirmado] = useState(false);
+  const { voto, votoConfirmado, votar, confirmarVoto, reiniciarVoto } = useVoto();
+
   const [modo, setModo] = useState(MODOS.SORTEO);
   const [opciones, setOpciones] = useState([]);
 
   const [elegidas, setElegidas] = useState([]);
   const limite = modo === MODOS.FORZADA ? 1 : 3;
+
 
   function agregar(id) {
 
@@ -52,8 +55,7 @@ function App() {
 
     setOpciones(armarOpciones(modo, deHoy, elegidas));
     setElegidas([]);
-    setVoto(null);
-    setVotoConfirmado(false);
+    reiniciarVoto();
 
   }
 
@@ -80,8 +82,7 @@ function App() {
           setModo(e.target.value);
           setElegidas([]);
           setOpciones([]);
-          setVoto(null);
-          setVotoConfirmado(false);
+          reiniciarVoto();
 
         }}>
 
@@ -129,7 +130,7 @@ function App() {
 
       <section>
 
-        {opciones.map(receta => (
+        {opciones.map((receta) => (
 
           <TarjetaReceta
 
@@ -137,7 +138,7 @@ function App() {
             receta = {receta}
             sePuedeVotar = {modo !== MODOS.FORZADA}
             bloqueado = {votoConfirmado}
-            alVotar = {(opcion) => setVoto({ recetaId: receta.id, opcion })}
+            alVotar = {(opcion) => votar(receta.id, opcion)}
             elegida = {voto?.recetaId === receta.id}
             opcionElegida = {voto?.opcion}
 
@@ -151,7 +152,7 @@ function App() {
 
             <p>{votoConfirmado ? "✓ Voto confirmado": "✗ Voto sin confirmar"}</p>
 
-            <button onClick={() => setVotoConfirmado(true)} disabled={votoConfirmado}>
+            <button onClick={() => confirmarVoto()} disabled={votoConfirmado}>
 
               Confirmar voto
 
