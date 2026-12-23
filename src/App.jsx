@@ -1,11 +1,10 @@
-import { useState } from "react";
 import TarjetaReceta from "./components/TarjetaReceta";
 import { recetas } from "./data/datos";
-import { armarOpciones } from "./utils/sorteo";
 import { recetasDisponibles } from "./utils/reglas";
 import { MODOS } from "./utils/constantes";
 
 import { useVoto } from "./hooks/useVoto";
+import { useMenu } from "./hooks/useMenu";
 
 function App() {
 
@@ -15,49 +14,7 @@ function App() {
   const deHoy = disponibles.filter((r) => r.cocineroId === "c1");
 
   const { voto, votoConfirmado, votar, confirmarVoto, reiniciarVoto } = useVoto();
-
-  const [modo, setModo] = useState(MODOS.SORTEO);
-  const [opciones, setOpciones] = useState([]);
-
-  const [elegidas, setElegidas] = useState([]);
-  const limite = modo === MODOS.FORZADA ? 1 : 3;
-
-
-  function agregar(id) {
-
-    const receta = deHoy.find((r) => r.id === id);
-
-    if (!receta) return;
-
-    if (modo === MODOS.FORZADA) {
-
-      setElegidas([receta]);
-
-      return;
-
-    }
-
-    if (elegidas.some((r) => r.id === receta.id) || elegidas.length >= limite) return;
-
-    setElegidas([...elegidas, receta]);
-
-  }
-
-  function quitar(id) {
-
-    setElegidas(elegidas.filter((r) => r.id !== id));
-
-  }
-
-  function confirmar() {
-
-    if (modo !== MODOS.SORTEO && elegidas.length <= 0) return;
-
-    setOpciones(armarOpciones(modo, deHoy, elegidas));
-    setElegidas([]);
-    reiniciarVoto();
-
-  }
+  const { modo, opciones, elegidas, agregar, quitar, confirmar, cambiarModo } = useMenu(deHoy);
 
   if (hoy.getDay() === 0) {
 
@@ -79,9 +36,7 @@ function App() {
 
         <select value={modo} onChange={(e) => {
 
-          setModo(e.target.value);
-          setElegidas([]);
-          setOpciones([]);
+          cambiarModo(e.target.value);
           reiniciarVoto();
 
         }}>
@@ -124,7 +79,11 @@ function App() {
 
         )}
 
-        <button onClick={() => confirmar()}>Confirmar</button>
+        <button onClick={() => {
+
+          if (confirmar()) reiniciarVoto();
+
+        }}>Confirmar</button>
 
       </section>
 
