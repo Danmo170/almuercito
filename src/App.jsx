@@ -1,10 +1,13 @@
 import SelectorModo from "./components/SelectorModo";
 import ListaOpciones from "./components/ListaOpciones";
+import Login from "./components/Login";
+
 import { recetas } from "./data/datos";
 import { recetasDisponibles } from "./utils/reglas";
 
 import { useVoto } from "./hooks/useVoto";
 import { useMenu } from "./hooks/useMenu";
+import { useSesion } from "./hooks/useSesion";
 
 function App() {
 
@@ -15,6 +18,17 @@ function App() {
 
   const { voto, votoConfirmado, votar, confirmarVoto, reiniciarVoto } = useVoto();
   const { modo, opciones, elegidas, agregar, quitar, confirmar, cambiarModo } = useMenu(deHoy);
+  const sesion = useSesion();
+
+  if (sesion === undefined) {
+
+    return <p> Cargando... </p>
+
+  } else if (!sesion) {
+
+    return <Login/>
+
+  }
 
   if (hoy.getDay() === 0) {
 
