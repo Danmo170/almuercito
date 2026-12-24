@@ -9,6 +9,8 @@ import { useVoto } from "./hooks/useVoto";
 import { useMenu } from "./hooks/useMenu";
 import { useSesion } from "./hooks/useSesion";
 
+import { supabase } from "./utils/supabase";
+
 function App() {
 
   const hoy = new Date("2026-12-21T12:00:00");
@@ -77,6 +79,8 @@ function App() {
         alConfirmarVoto = {confirmarVoto}
       
       />
+
+      <button onClick={() => supabase.auth.signOut()}>Salir</button>
         
     </main>
 
