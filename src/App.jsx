@@ -2,12 +2,12 @@ import SelectorModo from "./components/SelectorModo";
 import ListaOpciones from "./components/ListaOpciones";
 import Login from "./components/Login";
 
-import { recetas } from "./data/datos";
 import { recetasDisponibles } from "./utils/reglas";
 
 import { useVoto } from "./hooks/useVoto";
 import { useMenu } from "./hooks/useMenu";
 import { useSesion } from "./hooks/useSesion";
+import { useRecetas } from "./hooks/useRecetas";
 
 import { supabase } from "./utils/supabase";
 
@@ -15,12 +15,14 @@ function App() {
 
   const hoy = new Date("2026-12-21T12:00:00");
 
-  const disponibles = recetasDisponibles(recetas, hoy);
-  const deHoy = disponibles.filter((r) => r.cocineroId === "c1");
+  const sesion = useSesion();
+  const recetas = useRecetas(sesion);
+
+  const disponibles = recetasDisponibles(recetas ?? [], hoy);
+  const deHoy = disponibles.filter((r) => r.cocineroId === sesion?.user.id);
 
   const { voto, votoConfirmado, votar, confirmarVoto, reiniciarVoto } = useVoto();
   const { modo, opciones, elegidas, agregar, quitar, confirmar, cambiarModo } = useMenu(deHoy);
-  const sesion = useSesion();
 
   if (sesion === undefined) {
 
@@ -29,6 +31,12 @@ function App() {
   } else if (!sesion) {
 
     return <Login/>
+
+  }
+
+  if (recetas === undefined) {
+
+    return <p> Cargando... </p>
 
   }
 
