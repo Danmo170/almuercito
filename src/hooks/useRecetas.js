@@ -21,7 +21,7 @@ export function useRecetas(sesion) {
 
             }
 
-            setRecetas(data.map((r) => ({...r, cocineroId: r.cocinero_id, ultimaVez: r.ultima_vez})));
+            setRecetas(data);
 
         }
 
@@ -29,6 +29,28 @@ export function useRecetas(sesion) {
 
     }, [sesion]);
 
-    return recetas;
+    async function agregarReceta(datos) {
+
+        const { data, error} = await supabase
+            .from("recetas")
+            .insert({ ...datos, cocinero_id: sesion.user.id })
+            .select()
+            .single();
+
+        if (error) {
+
+                console.log(error);
+
+                return false;
+
+        }
+
+        setRecetas([...recetas, data]);
+
+        return true;
+
+    }
+
+    return { recetas, agregarReceta };
 
 }

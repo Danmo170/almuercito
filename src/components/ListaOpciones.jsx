@@ -16,7 +16,7 @@ function ListaOpciones({ opciones, modo, voto, votoConfirmado, alVotar, alConfir
           sePuedeVotar={modo !== MODOS.FORZADA}
           bloqueado={votoConfirmado}
           alVotar={(opcion) => alVotar(receta.id, opcion)}
-          elegida={voto?.recetaId === receta.id}
+          elegida={voto?.receta_id === receta.id}
           opcionElegida={voto?.opcion}
 
         />

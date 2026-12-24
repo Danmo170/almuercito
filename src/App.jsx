@@ -16,10 +16,10 @@ function App() {
   const hoy = new Date("2026-12-21T12:00:00");
 
   const sesion = useSesion();
-  const recetas = useRecetas(sesion);
+  const { recetas, agregarReceta } = useRecetas(sesion);
 
   const disponibles = recetasDisponibles(recetas ?? [], hoy);
-  const deHoy = disponibles.filter((r) => r.cocineroId === sesion?.user.id);
+  const deHoy = disponibles.filter((r) => r.cocinero_id === sesion?.user.id);
 
   const { voto, votoConfirmado, votar, confirmarVoto, reiniciarVoto } = useVoto();
   const { modo, opciones, elegidas, agregar, quitar, confirmar, cambiarModo } = useMenu(deHoy);

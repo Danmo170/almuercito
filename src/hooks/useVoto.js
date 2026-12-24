@@ -6,9 +6,9 @@ export function useVoto() {
     const [voto, setVoto] = useState(null);
     const [votoConfirmado, setVotoConfirmado] = useState(false);
 
-    function votar(recetaId, opcion) {
+    function votar(receta_id, opcion) {
 
-        setVoto({ recetaId, opcion })
+        setVoto({ receta_id, opcion })
 
     }
 
