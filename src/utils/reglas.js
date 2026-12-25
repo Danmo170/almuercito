@@ -18,11 +18,13 @@ export function recetasDisponibles(recetas, hoy) {
         (r) => r.ultima_vez && new Date(r.ultima_vez + "T00:00:00") >= lunes
     );
 
+    const platosCocinados = cocinadas.map((r) => r.plato_id);
+
     const principalesUsados = cocinadas.map((r) => r.principal).filter((p) => p != null);
 
     return recetas.filter(
         (r) => 
-            !cocinadas.includes(r) &&
+            !platosCocinados.includes(r.plato_id) &&
             (r.principal === null || !principalesUsados.includes(r.principal))
     );
 

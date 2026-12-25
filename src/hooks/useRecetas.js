@@ -11,7 +11,7 @@ export function useRecetas(sesion) {
 
         async function cargar() {
 
-            const { data, error } = await supabase.from("recetas").select("*");
+            const { data, error } = await supabase.from("recetas").select("*, platos(nombre, principal)");
 
             if (error) {
 
