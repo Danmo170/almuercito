@@ -21,7 +21,13 @@ export function useRecetas(sesion) {
 
             }
 
-            setRecetas(data);
+            setRecetas(data.map((r) => ({
+
+                ...r,
+                nombre: r.platos.nombre,
+                principal: r.platos.principal
+
+            })));
 
         }
 
