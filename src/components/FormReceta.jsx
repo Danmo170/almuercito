@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { PRINCIPALES } from "../utils/constantes";
 
 const VALORES_INICIALES = { plato_id: "", nombre: "", principal: "", picante: "opcional" };
 
@@ -77,10 +78,20 @@ function FormReceta({ platos, misRecetas, alCrearPlato, alCrearReceta }) {
 
                         Principal:
 
-                        <input
-                            value={form.principal}
-                            onChange={(e) => setForm({ ...form, principal: e.target.value })}
-                        />
+                        <select 
+                            value={form.principal} 
+                            onChange={(e) => setForm({...form, principal: e.target.value})}
+                        >
+
+                            <option value={""}>Ninguno</option>
+
+                            {PRINCIPALES.map((p) => (
+
+                                <option key={p} value={p}>{p[0].toUpperCase() + p.slice(1)}</option>
+
+                            ))}
+
+                        </select>
 
                     </label>
 

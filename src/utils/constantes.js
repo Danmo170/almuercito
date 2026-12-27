@@ -5,3 +5,9 @@ export const MODOS = Object.freeze({
     FORZADA: "forzada"
 
 });
+
+export const PRINCIPALES = Object.freeze([
+
+    "tallarín"
+
+]);
