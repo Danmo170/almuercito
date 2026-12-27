@@ -29,6 +29,28 @@ export function usePlatos(sesion) {
 
     }, [sesion]);
 
-    return { platos };
+    async function agregarPlato(nombre, principal) {
+
+        const { data, error } = await supabase
+            .from("platos")
+            .insert({ nombre, principal })
+            .select()
+            .single();
+
+        if (error) {
+
+            console.log(error);
+
+            return null;
+
+        }
+
+        setPlatos([...platos, data]);
+
+        return data;
+
+    }
+
+    return { platos, agregarPlato };
 
 }

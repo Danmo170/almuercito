@@ -40,7 +40,7 @@ export function useRecetas(sesion) {
         const { data, error} = await supabase
             .from("recetas")
             .insert({ ...datos, cocinero_id: sesion.user.id })
-            .select()
+            .select("*, platos(nombre, principal)")
             .single();
 
         if (error) {
@@ -51,7 +51,7 @@ export function useRecetas(sesion) {
 
         }
 
-        setRecetas([...recetas, data]);
+        setRecetas([...recetas, { ...data, nombre: data.platos.nombre, principal: data.platos.principal} ]);
 
         return true;
 

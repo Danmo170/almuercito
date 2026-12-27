@@ -2,7 +2,7 @@ import { useState } from "react";
 
 const VALORES_INICIALES = { plato_id: "", nombre: "", principal: "", picante: "opcional" };
 
-function FormReceta({ platos, misRecetas, alGuardar }) {
+function FormReceta({ platos, misRecetas, alCrearPlato, alCrearReceta }) {
 
     const [form, setForm] = useState(VALORES_INICIALES);
 
@@ -12,13 +12,21 @@ function FormReceta({ platos, misRecetas, alGuardar }) {
 
         e.preventDefault();
 
-        const ok = await alGuardar({ ...form, principal: form.principal || null });
+        let platoId = form.plato_id;
 
-        if (ok) {
+        if (platoId === "nuevo") {
 
-            setForm(VALORES_INICIALES);
+            const plato = await alCrearPlato(form.nombre, form.principal || null);
+
+            if (!plato) return;
+
+            platoId = plato.id;
 
         }
+
+        const receta = await alCrearReceta({ plato_id: Number(platoId), picante: form.picante });
+
+        if (receta) setForm(VALORES_INICIALES);
 
     }
 

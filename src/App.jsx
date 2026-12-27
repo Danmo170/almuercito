@@ -19,7 +19,7 @@ function App() {
 
   const sesion = useSesion();
   const { recetas, agregarReceta } = useRecetas(sesion);
-  const { platos } = usePlatos(sesion);
+  const { platos, agregarPlato } = usePlatos(sesion);
 
   const disponibles = recetasDisponibles(recetas ?? [], hoy);
   const deHoy = disponibles.filter((r) => r.cocinero_id === sesion?.user.id);
@@ -97,7 +97,8 @@ function App() {
       
         platos = {platos ?? []}
         misRecetas = {recetas.filter((r) => r.cocinero_id === sesion?.user.id)}
-        alGuardar = {agregarReceta}
+        alCrearReceta = {agregarReceta}
+        alCrearPlato = {agregarPlato}
       
       />
         
