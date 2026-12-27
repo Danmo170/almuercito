@@ -1,0 +1,34 @@
+import { useState, useEffect } from "react";
+import { supabase } from "../utils/supabase";
+
+export function usePlatos(sesion) {
+
+    const [platos, setPlatos] = useState(null);
+
+    useEffect(() => {
+
+        if (!sesion) return;
+
+        async function cargar() {
+            
+            const { data, error } = await supabase.from("platos").select("*").order("nombre");
+
+            if (error) {
+
+                console.log(error);
+
+                return;
+
+            }
+
+            setPlatos(data);
+
+        }
+
+        cargar();
+
+    }, [sesion]);
+
+    return { platos };
+
+}

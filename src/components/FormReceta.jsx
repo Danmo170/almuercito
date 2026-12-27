@@ -1,10 +1,12 @@
 import { useState } from "react";
 
-const VALORES_INICIALES = { nombre: "", principal: "", picante: "no" };
+const VALORES_INICIALES = { plato_id: "", nombre: "", principal: "", picante: "opcional" };
 
-function FormReceta({ alGuardar }) {
+function FormReceta({ platos, misRecetas, alGuardar }) {
 
     const [form, setForm] = useState(VALORES_INICIALES);
+
+    const platosDisponibles = platos.filter((p) => !misRecetas.some((r) => r.plato_id === p.id));
 
     async function guardar(e) {
 
@@ -26,26 +28,57 @@ function FormReceta({ alGuardar }) {
 
             <label>
 
-                Nombre:
+                Plato:
 
-                <input 
-                    value={form.nombre} 
-                    required 
-                    onChange={(e) => setForm({ ...form, nombre: e.target.value })}
-                />
+                <select 
+                    value={form.plato_id} 
+                    onChange={(e) => setForm({...form, plato_id: e.target.value})}
+                    required>
+
+                    <option value={""}>Selecciona un plato...</option>
+
+                    {platosDisponibles.map((p) => (
+
+                        <option key={p.id} value={p.id}>{p.nombre}</option>
+
+                    ))}
+
+                    <option value={"nuevo"}>+ Nuevo plato</option>
+
+                </select>
 
             </label>
 
-            <label>
+            {form.plato_id === "nuevo" && (
 
-                Principal:
+                <>
+                
+                    <label>
 
-                <input 
-                    value={form.principal} 
-                    onChange={(e) => setForm({ ...form, principal: e.target.value })}
-                />
+                        Nombre:
 
-            </label>
+                        <input
+                            value={form.nombre}
+                            required
+                            onChange={(e) => setForm({ ...form, nombre: e.target.value })}
+                        />
+
+                    </label>
+
+                    <label>
+
+                        Principal:
+
+                        <input
+                            value={form.principal}
+                            onChange={(e) => setForm({ ...form, principal: e.target.value })}
+                        />
+
+                    </label>
+
+                </>
+
+            )}
 
             <label>
 
@@ -60,7 +93,6 @@ function FormReceta({ alGuardar }) {
                     <option value="opcional">Opcional</option>
                     <option value="si">Sí</option>
                     <option value="no">No</option>
-
 
                 </select>
 

@@ -1,6 +1,7 @@
 import SelectorModo from "./components/SelectorModo";
 import ListaOpciones from "./components/ListaOpciones";
 import Login from "./components/Login";
+import FormReceta from "./components/FormReceta";
 
 import { recetasDisponibles } from "./utils/reglas";
 
@@ -8,6 +9,7 @@ import { useVoto } from "./hooks/useVoto";
 import { useMenu } from "./hooks/useMenu";
 import { useSesion } from "./hooks/useSesion";
 import { useRecetas } from "./hooks/useRecetas";
+import { usePlatos } from "./hooks/usePlatos";
 
 import { supabase } from "./utils/supabase";
 
@@ -17,6 +19,7 @@ function App() {
 
   const sesion = useSesion();
   const { recetas, agregarReceta } = useRecetas(sesion);
+  const { platos } = usePlatos(sesion);
 
   const disponibles = recetasDisponibles(recetas ?? [], hoy);
   const deHoy = disponibles.filter((r) => r.cocinero_id === sesion?.user.id);
@@ -89,6 +92,14 @@ function App() {
       />
 
       <button onClick={() => supabase.auth.signOut()}>Salir</button>
+
+      <FormReceta
+      
+        platos = {platos ?? []}
+        misRecetas = {recetas.filter((r) => r.cocinero_id === sesion?.user.id)}
+        alGuardar = {agregarReceta}
+      
+      />
         
     </main>
 
