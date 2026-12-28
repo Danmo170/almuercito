@@ -1,7 +1,9 @@
 import { useState } from "react";
 import { PRINCIPALES } from "../utils/constantes";
 
-const VALORES_INICIALES = { plato_id: "", nombre: "", principal: "", picante: "opcional" };
+import EditorIngredientes from "./EditorIngredientes";
+
+const VALORES_INICIALES = { plato_id: "", nombre: "", principal: "", picante: "opcional", ingredientes: [] };
 
 function FormReceta({ platos, misRecetas, alCrearPlato, alCrearReceta }) {
 
@@ -25,7 +27,11 @@ function FormReceta({ platos, misRecetas, alCrearPlato, alCrearReceta }) {
 
         }
 
-        const receta = await alCrearReceta({ plato_id: Number(platoId), picante: form.picante });
+        const receta = await alCrearReceta({ 
+            plato_id: Number(platoId), 
+            picante: form.picante,
+            ingredientes: form.ingredientes
+        });
 
         if (receta) setForm(VALORES_INICIALES);
 
@@ -116,6 +122,13 @@ function FormReceta({ platos, misRecetas, alCrearPlato, alCrearReceta }) {
                 </select>
 
             </label>
+
+            <EditorIngredientes
+            
+                ingredientes = {form.ingredientes}
+                alCambiar = {(lista) => setForm({ ...form, ingredientes: lista })}
+            
+            />
 
             <button type="submit">Crear receta</button>
 
