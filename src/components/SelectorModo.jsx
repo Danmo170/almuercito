@@ -1,4 +1,7 @@
+import { useState } from "react";
+
 import { MODOS } from "../utils/constantes";
+import { PRINCIPALES } from "../utils/constantes";
 
 function SelectorModo({
   modo,
@@ -9,6 +12,12 @@ function SelectorModo({
   alQuitar,
   alConfirmar,
 }) {
+
+  const [filtro, setFiltro] = useState("");
+
+  const recetasFiltradas = filtro === ""
+    ? recetas
+    : recetas.filter((r) => r.principal === filtro);
 
   return (
 
@@ -31,11 +40,23 @@ function SelectorModo({
 
         <>
 
+          <select value={filtro} onChange={(e) => setFiltro(e.target.value)}>
+
+            <option value="">Todos</option>
+
+            {PRINCIPALES.map((p) => (
+
+              <option key={p} value={p}>{p[0].toUpperCase() + p.slice(1)}</option>
+
+            ))}
+
+          </select>
+
           <select value="" onChange={(e) => alAgregar(Number(e.target.value))}>
 
             <option value="">{modo === MODOS.FORZADA ? "Receta..." : "Sugerir receta..."}</option>
 
-            {recetas
+            {recetasFiltradas
               .filter((r) => !elegidas.some((e) => e.id === r.id))
               .map((r) => (
 
