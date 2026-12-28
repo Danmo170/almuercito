@@ -1,3 +1,5 @@
+import { SIN_REPETIR } from "./constantes";
+
 export function inicioDeSemana(fecha) {
 
     const distancia = fecha.getDay() - 1;
@@ -20,7 +22,9 @@ export function recetasDisponibles(recetas, hoy) {
 
     const platosCocinados = cocinadas.map((r) => r.plato_id);
 
-    const principalesUsados = cocinadas.map((r) => r.principal).filter((p) => p != null);
+    const principalesUsados = cocinadas
+      .map((r) => r.principal)
+      .filter((p) => SIN_REPETIR.includes(p));
 
     return recetas.filter(
         (r) => 

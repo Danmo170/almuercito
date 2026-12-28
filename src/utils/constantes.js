@@ -8,6 +8,15 @@ export const MODOS = Object.freeze({
 
 export const PRINCIPALES = Object.freeze([
 
-    "tallarín"
+    "tallarín",
+    "arroz",
+    "sopa"
+
+]);
+
+export const SIN_REPETIR = Object.freeze([
+
+    "tallarín",
+    "sopa"
 
 ]);
