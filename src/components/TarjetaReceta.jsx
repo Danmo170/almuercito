@@ -32,6 +32,12 @@ function TarjetaReceta({ receta, sePuedeVotar, bloqueado, alVotar, elegida, opci
 
             <h2> {receta.nombre} </h2>
 
+            {receta.principal &&(
+
+                <p>{receta.principal[0].toUpperCase() + receta.principal.slice(1)}</p>
+
+            )}
+
             {receta.extras.length > 0 ? (
 
                 <ul>
