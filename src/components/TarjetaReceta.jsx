@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { capitalizar } from "../utils/texto";
 
 function TarjetaReceta({ receta, sePuedeVotar, bloqueado, alVotar, elegida, opcionElegida }) {
 
@@ -34,7 +35,7 @@ function TarjetaReceta({ receta, sePuedeVotar, bloqueado, alVotar, elegida, opci
 
             {receta.principal &&(
 
-                <p>{receta.principal[0].toUpperCase() + receta.principal.slice(1)}</p>
+                <p>{capitalizar(receta.principal)}</p>
 
             )}
 

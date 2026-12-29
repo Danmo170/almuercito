@@ -1,41 +1,46 @@
 import { useState } from "react";
+import { INGREDIENTES } from "../utils/ingredientes";
+import { capitalizar } from "../utils/texto";
 
 const INGREDIENTE_VACIO = { nombre: "", corte: "", tipo: "", coccion: "" };
+const OTRO = "otro";
 
 function EditorIngredientes({ ingredientes, alCambiar }) {
 
     const [nuevo, setNuevo] = useState(INGREDIENTE_VACIO);
+    const [otro, setOtro] = useState("");
+
+    const config = INGREDIENTES[nuevo.nombre] ?? {};
 
     function agregar() {
-        
-        if (!nuevo.nombre.trim()) return;
+
+        const base = nuevo.nombre === OTRO 
+          ? { ...nuevo, nombre: otro }
+          : nuevo;
+
+        if (!base.nombre.trim()) return;
 
         const limpio = Object.fromEntries(
-
-          Object.entries(nuevo)
-            .map(([k, v]) => [k, v.trim().toLowerCase()])
-            .filter(([, v]) => v),
-
+            Object.entries(base)
+                .map(([k, v]) => [k, v.trim().toLowerCase()])
+                .filter(([, v]) => v)
         );
 
         alCambiar([...ingredientes, limpio]);
-
         setNuevo(INGREDIENTE_VACIO);
-
+        setOtro("");
     }
 
     function quitar(indice) {
 
-        const nuevaLista = ingredientes.filter((_, i) => i !== indice);
-
-        alCambiar(nuevaLista);
-
+        alCambiar(ingredientes.filter((_, i) => i !== indice));
+        
     }
 
     return (
 
         <fieldset>
-            
+
             <legend>Ingredientes</legend>
 
             <ul>
@@ -43,7 +48,8 @@ function EditorIngredientes({ ingredientes, alCambiar }) {
                 {ingredientes.map((ing, indice) => (
 
                     <li key={indice}>
-                        {ing.nombre}
+
+                        {capitalizar(ing.nombre)}
                         {ing.corte && ` (${ing.corte})`}
                         {ing.tipo && ` (${ing.tipo})`}
                         {ing.coccion && ` (${ing.coccion})`}
@@ -56,29 +62,50 @@ function EditorIngredientes({ ingredientes, alCambiar }) {
 
             </ul>
 
-            <input
-                placeholder="Nombre"
-                value={nuevo.nombre}
-                onChange={(e) => setNuevo({ ...nuevo, nombre: e.target.value })}
-            />
+            <select 
+                value={nuevo.nombre} 
+                onChange={(e) => {setNuevo({ ...INGREDIENTE_VACIO, nombre: e.target.value })}}>
 
-            <input
-                placeholder="Corte"
-                value={nuevo.corte}
-                onChange={(e) => setNuevo({ ...nuevo, corte: e.target.value })}
-            />
+                <option value="">Ingrediente...</option>
 
-            <input
-                placeholder="Tipo"
-                value={nuevo.tipo}
-                onChange={(e) => setNuevo({ ...nuevo, tipo: e.target.value })}
-            />
+                {Object.keys(INGREDIENTES).map((n) => (
 
-            <input
-                placeholder="Coccion"
-                value={nuevo.coccion}
-                onChange={(e) => setNuevo({ ...nuevo, coccion: e.target.value })}
-            />
+                    <option key={n} value={n}>{capitalizar(n)}</option>
+
+                ))}
+
+                <option value={OTRO}>Otro...</option>
+
+            </select>
+
+            {nuevo.nombre === OTRO && (
+
+                <input 
+                    value={otro} 
+                    onChange={(e) => setOtro(e.target.value)}
+                    placeholder="Nombre del ingrediente"
+                />
+
+            )}
+
+            {Object.entries(config).map(([campo, opciones]) => (
+
+                <select 
+                    key={campo} 
+                    value={nuevo[campo]} 
+                    onChange={(e) => {setNuevo({ ...nuevo, [campo]: e.target.value })}}>
+
+                    <option value="">{capitalizar(campo)}...</option>
+
+                    {opciones.map((o) => (
+
+                        <option key= {o} value={o}>{capitalizar(o)}</option>
+
+                    ))}
+
+                </select>
+
+            ))}
 
             <button type="button" onClick={agregar}>Agregar ingrediente</button>
 

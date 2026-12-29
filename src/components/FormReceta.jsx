@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { PRINCIPALES } from "../utils/constantes";
+import { capitalizar } from "../utils/texto";
 
 import EditorIngredientes from "./EditorIngredientes";
 
@@ -93,7 +94,7 @@ function FormReceta({ platos, misRecetas, alCrearPlato, alCrearReceta }) {
 
                             {PRINCIPALES.map((p) => (
 
-                                <option key={p} value={p}>{p[0].toUpperCase() + p.slice(1)}</option>
+                                <option key={p} value={p}>{capitalizar(p)}</option>
 
                             ))}
 
