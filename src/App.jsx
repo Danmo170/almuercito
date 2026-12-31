@@ -98,6 +98,7 @@ function App() {
             <Ingredientes
             
               categorias = {categorias}
+              alCrearCategoria = {agregarCategoria}
             
             />
 
