@@ -1,7 +1,8 @@
-import SelectorModo from "./components/SelectorModo";
-import ListaOpciones from "./components/ListaOpciones";
 import Login from "./components/Login";
 import FormReceta from "./components/FormReceta";
+import Menu from "./pages/Menu";
+
+import { Routes, Route, Link } from "react-router";
 
 import { recetasDisponibles } from "./utils/reglas";
 
@@ -24,8 +25,8 @@ function App() {
   const disponibles = recetasDisponibles(recetas ?? [], hoy);
   const deHoy = disponibles.filter((r) => r.cocinero_id === sesion?.user.id);
 
-  const { voto, votoConfirmado, votar, confirmarVoto, reiniciarVoto } = useVoto();
-  const { modo, opciones, elegidas, agregar, quitar, confirmar, cambiarModo } = useMenu(deHoy);
+  const votacion = useVoto();
+  const menu = useMenu(deHoy);
 
   if (sesion === undefined) {
 
@@ -43,65 +44,63 @@ function App() {
 
   }
 
-  if (hoy.getDay() === 0) {
-
-    return <main> <p> Hoy no se cocina. ¡Hasta mañana! </p> </main>
-
-  }
-
-  if (deHoy.length === 0) {
-
-    return <main> <p> No quedan platos disponibles esta semana. </p> </main>
-
-  }
-
   return (
 
     <main>
 
-      <SelectorModo
+      <nav>
 
-        modo = {modo}
-        recetas = {deHoy}
-        elegidas = {elegidas}
-        alCambiarModo = {(nuevo) => {
+        <Link to={"/"}>Menú</Link>
+        <Link to={"/mis-recetas"}>Mis recetas</Link>
+        <Link to={"/ingredientes"}>Ingredientes</Link>
 
-          cambiarModo(nuevo);
-          reiniciarVoto();
+      </nav>
 
-        }}
-        alAgregar = {agregar}
-        alQuitar ={quitar}
-        alConfirmar = {() => {
+      <Routes>
+
+        <Route
+          path="/"
+          element={
+
+            <Menu 
+              hoy = {hoy}
+              deHoy = {deHoy}
+              menu = {menu}
+              votacion = {votacion}
+            />
+
+          }
+
+        />
+
+        <Route 
+          path="/mis-recetas" 
+          element={
+
+            <FormReceta
+              platos={platos ?? []}
+              misRecetas={recetas.filter((r) => r.cocinero_id === sesion?.user.id)}
+              alCrearReceta={agregarReceta}
+              alCrearPlato={agregarPlato}
+            />
+
+          }
           
-          if (confirmar()) reiniciarVoto()
+        />
 
-        }}
+        <Route
+          path="/ingredientes"
+          element={
 
-      />
+            <p>Próximamente...</p>
 
-      <ListaOpciones
-      
-        opciones = {opciones}
-        modo = {modo}
-        voto = {voto}
-        votoConfirmado = {votoConfirmado}
-        alVotar = {votar}
-        alConfirmarVoto = {confirmarVoto}
-      
-      />
+          }
+        />
+
+      </Routes>
 
       <button onClick={() => supabase.auth.signOut()}>Salir</button>
 
-      <FormReceta
-      
-        platos = {platos ?? []}
-        misRecetas = {recetas.filter((r) => r.cocinero_id === sesion?.user.id)}
-        alCrearReceta = {agregarReceta}
-        alCrearPlato = {agregarPlato}
-      
-      />
-        
     </main>
 
   );
