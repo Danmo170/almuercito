@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { normalizar } from "../utils/texto";
 
 function FormCategoria({ alCrear }) {
 
@@ -8,7 +9,7 @@ function FormCategoria({ alCrear }) {
         
         e.preventDefault();
 
-        const nombreLimpio = nombre.trim().toLowerCase();
+        const nombreLimpio = normalizar(nombre);
 
         if (!nombreLimpio) return;
 

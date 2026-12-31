@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { INGREDIENTES } from "../utils/ingredientes";
 import { capitalizar } from "../utils/texto";
+import { normalizar } from "../utils/texto";
 
 const INGREDIENTE_VACIO = { nombre: "", corte: "", tipo: "", coccion: "" };
 const OTRO = "otro";
@@ -22,7 +23,7 @@ function EditorIngredientes({ ingredientes, alCambiar }) {
 
         const limpio = Object.fromEntries(
             Object.entries(base)
-                .map(([k, v]) => [k, v.trim().toLowerCase()])
+                .map(([k, v]) => [k, normalizar(v)])
                 .filter(([, v]) => v)
         );
 

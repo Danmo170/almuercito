@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { supabase } from "../utils/supabase";
 
-export function useCategorias(sesion) {
+export function useCatalogo(sesion) {
 
     const [categorias, setCategorias] = useState(null);
 
@@ -11,7 +11,10 @@ export function useCategorias(sesion) {
 
         async function cargar() {
             
-            const { data, error } = await supabase.from("categorias").select("*, ingredientes(*)").order("nombre");
+            const { data, error } = await supabase
+                .from("categorias")
+                .select("*, ingredientes(*)")
+                .order("id");
 
             if (error) {
 
@@ -51,6 +54,33 @@ export function useCategorias(sesion) {
 
     }
 
-    return { categorias, agregarCategoria };
+    async function agregarIngrediente(datos) {
+
+        const { data, error } = await supabase
+            .from("ingredientes")
+            .insert(datos)
+            .select()
+            .single()
+
+        if (error) {
+
+            console.log(error);
+
+            return null;
+
+        }
+
+        setCategorias(categorias.map((c) => (
+            
+            c.id === data.categoria_id 
+            ? { ...c, ingredientes: [...c.ingredientes, data]}
+            : c
+
+        )));
+
+        return data;
+    }
+
+    return { categorias, agregarCategoria, agregarIngrediente };
 
 }

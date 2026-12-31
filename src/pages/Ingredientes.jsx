@@ -1,8 +1,9 @@
 import FormCategoria from "../components/FormCategoria";
+import FormIngrediente from "../components/FormIngrediente";
 
 import { capitalizar } from "../utils/texto";
 
-function Ingredientes({ categorias, alCrearCategoria }) {
+function Ingredientes({ categorias, alCrearCategoria, alCrearIngrediente }) {
 
     if (!categorias) {
 
@@ -16,8 +17,15 @@ function Ingredientes({ categorias, alCrearCategoria }) {
 
             <FormCategoria
             
-                alCrear={alCrearCategoria}
+                alCrear = {alCrearCategoria}
             
+            />
+
+            <FormIngrediente
+            
+                categorias = {categorias}
+                alCrear = {alCrearIngrediente}
+
             />
 
             {categorias.map((c) => (
