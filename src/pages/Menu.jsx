@@ -20,36 +20,35 @@ function Menu({ hoy, deHoy, menu, votacion }) {
 
     return (
 
-        <>
+      <>
 
-            <SelectorModo
-                    modo={modo}
-                    recetas={deHoy}
-                    elegidas={elegidas}
-                    alCambiarModo={(nuevo) => {
-                    cambiarModo(nuevo);
-                    reiniciarVoto();
-                    }}
-                    alAgregar={agregar}
-                    alQuitar={quitar}
-                    alConfirmar={() => {
-                    if (confirmar()) reiniciarVoto();
-                    }}
+        <SelectorModo
+            modo={modo}
+            recetas={deHoy}
+            elegidas={elegidas}
+            alCambiarModo={(nuevo) => {
+                cambiarModo(nuevo);
+                reiniciarVoto();
+            }}
+            alAgregar={agregar}
+            alQuitar={quitar}
+            alConfirmar={() => {
+                if (confirmar()) reiniciarVoto();
+            }}
+        />
 
-                />
+        <ListaOpciones
+            opciones={opciones}
+            modo={modo}
+            voto={voto}
+            votoConfirmado={votoConfirmado}
+            alVotar={votar}
+            alConfirmarVoto={confirmarVoto}
+        />
 
-                <ListaOpciones
-                    opciones={opciones}
-                    modo={modo}
-                    voto={voto}
-                    votoConfirmado={votoConfirmado}
-                    alVotar={votar}
-                    alConfirmarVoto={confirmarVoto}
-                />
+      </>
 
-        </>
-
-    )
+    );
     
 }
 

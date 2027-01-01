@@ -60,7 +60,7 @@ export function useCatalogo(sesion) {
             .from("ingredientes")
             .insert(datos)
             .select()
-            .single()
+            .single();
 
         if (error) {
 
@@ -81,6 +81,31 @@ export function useCatalogo(sesion) {
         return data;
     }
 
-    return { categorias, agregarCategoria, agregarIngrediente };
+    async function eliminarIngrediente(id) {
+
+        const { error } = await supabase
+            .from("ingredientes")
+            .delete()
+            .eq("id", id);
+
+        if (error) {
+
+            console.log(error);
+
+            return error;
+
+        }
+
+        setCategorias(categorias.map((c) => (
+
+            {...c, ingredientes: c.ingredientes.filter((i) => i.id !== id)}
+
+        )));
+
+        return null;
+
+    }
+
+    return { categorias, agregarCategoria, agregarIngrediente, eliminarIngrediente };
 
 }
