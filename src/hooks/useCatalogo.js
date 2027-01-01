@@ -156,8 +156,58 @@ export function useCatalogo(sesion) {
 
     }
 
+    async function editarIngrediente(id, datos) {
+
+        const { data, error } = await supabase
+            .from("ingredientes")
+            .update(datos)
+            .eq("id", id)
+            .select()
+            .single();
+
+        if (error) {
+
+            console.log(error);
+
+            return null;
+
+        }
+
+        setCategorias(categorias.map((c) => {
+
+            const categoriaIngredientes = c.ingredientes;
+
+            if (c.id !== datos.categoria_id) {
+
+                return { ...c, ingredientes: categoriaIngredientes.filter((i) => i.id !== id) }
+
+            };
+
+            if (categoriaIngredientes.some((i) => i.id === id)) {
+
+                return {
+
+                    ...c,
+                    ingredientes: categoriaIngredientes.map((i) => (
+                        i.id === id ? data : i
+                    ))
+
+                }
+
+            } else {
+
+                return { ...c, ingredientes: [...categoriaIngredientes, data] };
+
+            }
+
+        }));
+
+        return data;
+
+    }
+
     return { categorias, 
         agregarCategoria, eliminarCategoria, editarCategoria, 
-        agregarIngrediente, eliminarIngrediente };
+        agregarIngrediente, eliminarIngrediente, editarIngrediente };
 
 }
