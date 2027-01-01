@@ -54,6 +54,27 @@ export function useCatalogo(sesion) {
 
     }
 
+    async function eliminarCategoria(id) {
+
+        const { error } = await supabase
+            .from("categorias")
+            .delete()
+            .eq("id", id);
+
+        if (error) {
+
+            console.log(error);
+
+            return error;
+
+        }
+
+        setCategorias(categorias.filter((c) => c.id !== id));
+
+        return null;
+
+    }
+
     async function agregarIngrediente(datos) {
 
         const { data, error } = await supabase
@@ -106,6 +127,6 @@ export function useCatalogo(sesion) {
 
     }
 
-    return { categorias, agregarCategoria, agregarIngrediente, eliminarIngrediente };
+    return { categorias, agregarCategoria, eliminarCategoria, agregarIngrediente, eliminarIngrediente };
 
 }

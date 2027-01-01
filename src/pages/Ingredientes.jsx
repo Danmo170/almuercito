@@ -3,7 +3,7 @@ import FormIngrediente from "../components/FormIngrediente";
 
 import { capitalizar } from "../utils/texto";
 
-function Ingredientes({ categorias, alCrearCategoria, alCrearIngrediente, alEliminarIngrediente }) {
+function Ingredientes({ categorias, alCrearCategoria, alEliminarCategoria, alCrearIngrediente, alEliminarIngrediente }) {
 
     if (!categorias) {
 
@@ -11,7 +11,7 @@ function Ingredientes({ categorias, alCrearCategoria, alCrearIngrediente, alElim
 
     }
 
-    async function eliminar(ingrediente) {
+    async function eliminarIngrediente(ingrediente) {
 
         if (window.confirm("¿Eliminar ingrediente...?") === false) return;
 
@@ -22,6 +22,26 @@ function Ingredientes({ categorias, alCrearCategoria, alCrearIngrediente, alElim
         if (error.code === "23503") {
 
             alert("Una receta usa este ingrediente");
+
+        } else {
+
+            alert("Algo salió mal...");
+
+        }
+
+    }
+
+    async function eliminarCategoria(categoria) {
+
+        if (window.confirm("¿Eliminar categoría...?") === false) return;
+
+        const error = await alEliminarCategoria(categoria.id);
+
+        if (!error) return;
+
+        if (error.code === "23503") {
+
+            alert("La categoría aún tiene ingredientes");
 
         } else {
 
@@ -53,6 +73,7 @@ function Ingredientes({ categorias, alCrearCategoria, alCrearIngrediente, alElim
                 <section key={c.id}>
 
                     <h2>{capitalizar(c.nombre)}</h2>
+                    <button onClick={() => eliminarCategoria(c)}>Eliminar</button>
 
                     <ul>
 
@@ -64,7 +85,7 @@ function Ingredientes({ categorias, alCrearCategoria, alCrearIngrediente, alElim
                                 {i.corte && ` (${i.corte})`}
                                 {i.tipo && ` (${i.tipo})`}
 
-                                <button onClick={() => eliminar(i)}>Eliminar</button>
+                                <button onClick={() => eliminarIngrediente(i)}>Eliminar</button>
 
                             </li>
 

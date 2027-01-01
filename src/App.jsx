@@ -23,7 +23,8 @@ function App() {
   const sesion = useSesion();
   const { recetas, agregarReceta } = useRecetas(sesion);
   const { platos, agregarPlato } = usePlatos(sesion);
-  const { categorias, agregarCategoria, agregarIngrediente, eliminarIngrediente } = useCatalogo(sesion);
+  const { categorias, agregarCategoria, eliminarCategoria, 
+    agregarIngrediente, eliminarIngrediente } = useCatalogo(sesion);
 
   const disponibles = recetasDisponibles(recetas ?? [], hoy);
   const deHoy = disponibles.filter((r) => r.cocinero_id === sesion?.user.id);
@@ -98,6 +99,7 @@ function App() {
             <Ingredientes
               categorias = {categorias}
               alCrearCategoria = {agregarCategoria}
+              alEliminarCategoria = {eliminarCategoria}
               alCrearIngrediente = {agregarIngrediente}
               alEliminarIngrediente = {eliminarIngrediente}
             />
