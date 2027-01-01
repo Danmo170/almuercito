@@ -3,9 +3,9 @@ import { capitalizar, normalizar } from "../utils/texto";
 
 const VACIO = { categoria_id: "", nombre: "", corte: "", tipo: "" };
 
-function FormIngrediente({ categorias, alCrear }) {
+function FormIngrediente({ categorias, inicial = VACIO, alGuardar, alCancelar }) {
 
-    const [form, setForm] = useState(VACIO);
+    const [form, setForm] = useState(inicial);
     const categoria = categorias.find((c) => c.id === Number(form.categoria_id));
 
     async function guardar(e) {
@@ -21,7 +21,7 @@ function FormIngrediente({ categorias, alCrear }) {
 
         if (!datos.nombre) return;
 
-        const ingrediente = await alCrear(datos);
+        const ingrediente = await alGuardar(datos);
 
         if (ingrediente) {
 
@@ -81,7 +81,13 @@ function FormIngrediente({ categorias, alCrear }) {
 
             )}
             
-            <button type="submit">Crear</button>
+            <button type="submit">{alCancelar ? "Guardar" : "Crear"}</button>
+
+            {alCancelar && (
+
+                <button type="button" onClick={alCancelar}>Cancelar</button>
+
+            )}
 
         </form>
 
