@@ -4,11 +4,11 @@ import TituloCategoria from "../components/TituloCategoria";
 
 import { capitalizar } from "../utils/texto";
 
-function Ingredientes({ categorias, 
+function Ingredientes({ categorias, ingredientes,
     alCrearCategoria, alEliminarCategoria, alEditarCategoria,
-    alCrearIngrediente, alEliminarIngrediente }) {
+    alCrearIngrediente, alEliminarIngrediente, alEditarIngrediente }) {
 
-    if (!categorias) {
+    if (!categorias || !ingredientes) {
 
         return <p> Cargando... </p>
 
@@ -59,17 +59,19 @@ function Ingredientes({ categorias,
 
                     <ul>
 
-                        {c.ingredientes.map((i) => (
+                        {ingredientes
+                            .filter((i) => i.categoria_id === c.id)
+                            .map((i) => (
 
-                            <li key={i.id}>
+                                <li key={i.id}>
 
-                                {capitalizar(i.nombre)}
-                                {i.corte && ` (${i.corte})`}
-                                {i.tipo && ` (${i.tipo})`}
+                                    {capitalizar(i.nombre)}
+                                    {i.corte && ` (${i.corte})`}
+                                    {i.tipo && ` (${i.tipo})`}
 
-                                <button onClick={() => eliminarIngrediente(i)}>Eliminar</button>
+                                    <button onClick={() => eliminarIngrediente(i)}>Eliminar</button>
 
-                            </li>
+                                </li>
 
                         ))}
 

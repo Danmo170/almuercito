@@ -12,7 +12,8 @@ import { useMenu } from "./hooks/useMenu";
 import { useSesion } from "./hooks/useSesion";
 import { useRecetas } from "./hooks/useRecetas";
 import { usePlatos } from "./hooks/usePlatos";
-import { useCatalogo } from "./hooks/useCatalogo";
+import { useCategorias } from "./hooks/useCategorias";
+import { useIngredientes } from "./hooks/useIngredientes";
 
 import { supabase } from "./utils/supabase";
 
@@ -23,9 +24,8 @@ function App() {
   const sesion = useSesion();
   const { recetas, agregarReceta } = useRecetas(sesion);
   const { platos, agregarPlato } = usePlatos(sesion);
-  const { categorias, 
-    agregarCategoria, eliminarCategoria, editarCategoria,
-    agregarIngrediente, eliminarIngrediente } = useCatalogo(sesion);
+  const { categorias, agregarCategoria, eliminarCategoria, editarCategoria } = useCategorias(sesion);
+  const { ingredientes, agregarIngrediente, eliminarIngrediente, editarIngrediente } = useIngredientes(sesion);
 
   const disponibles = recetasDisponibles(recetas ?? [], hoy);
   const deHoy = disponibles.filter((r) => r.cocinero_id === sesion?.user.id);
@@ -99,11 +99,13 @@ function App() {
 
             <Ingredientes
               categorias = {categorias}
+              ingredientes = {ingredientes}
               alCrearCategoria = {agregarCategoria}
               alEliminarCategoria = {eliminarCategoria}
               alEditarCategoria = {editarCategoria}
               alCrearIngrediente = {agregarIngrediente}
               alEliminarIngrediente = {eliminarIngrediente}
+              alEditarIngrediente = {editarIngrediente}
             />
 
           }
