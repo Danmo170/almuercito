@@ -29,7 +29,7 @@ function FormIngrediente({ categorias, alCrear }) {
 
         } else {
 
-            alert("Algo salió mal");
+            alert("Algo salió mal...");
 
         }
 

@@ -75,6 +75,35 @@ export function useCatalogo(sesion) {
 
     }
 
+    async function editarCategoria(id, nombre) {
+
+        const { data, error } = await supabase
+            .from("categorias")
+            .update({ nombre })
+            .eq("id", id)
+            .select()
+            .single();
+
+        if (error) {
+
+            console.log(error);
+
+            return null;
+
+        }
+
+        setCategorias(categorias.map((c) => (
+
+            c.id === id
+            ? { ...c, ...data }
+            : c
+
+        )))
+
+        return data;
+
+    }
+
     async function agregarIngrediente(datos) {
 
         const { data, error } = await supabase
@@ -127,6 +156,8 @@ export function useCatalogo(sesion) {
 
     }
 
-    return { categorias, agregarCategoria, eliminarCategoria, agregarIngrediente, eliminarIngrediente };
+    return { categorias, 
+        agregarCategoria, eliminarCategoria, editarCategoria, 
+        agregarIngrediente, eliminarIngrediente };
 
 }
